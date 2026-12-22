@@ -1,0 +1,106 @@
+name: Update profile city and metrics
+on:
+  schedule:
+    - cron: '43 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/decorations.yml, scripts/profile_metrics.py, scripts/profile_stats.py, scripts/profile_projects.py, scripts/profile_xmas.py, scripts/profile_tet.py, scripts/profile_banner.py, scripts/lunar.py, scripts/profile_ninja.py, scripts/ninja_kit.py, scripts/profile_beasts.py, scripts/beast_kit.py, scripts/beast_banner.py, scripts/profile_data.py, scripts/profile_slime.py, scripts/slime_kit.py, scripts/slime_banner.py, scripts/profile_pirate.py, scripts/pirate_kit.py, scripts/pirate_banner.py, scripts/pirate_log.py, scripts/profile_naruto.py, 'scripts/naruto_*.py', scripts/use_theme.py, 'themes/**']
+permissions:
+  contents: write
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
+jobs:
+  city:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: yoshi389111/github-profile-3d-contrib@9e3f937195cf840d364388973f73e3c4b3753586
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+      - name: Publish city
+        run: |
+          test -s profile-3d-contrib/profile-night-rainbow.svg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add profile-3d-contrib
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update contribution city"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+  metrics:
+    needs: city
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate public-data infographic
+        run: python3 scripts/profile_metrics.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Generate stats card
+        run: python3 scripts/profile_stats.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Generate project cards
+        run: python3 scripts/profile_projects.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Generate Christmas contribution tree
+        run: python3 scripts/profile_xmas.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Generate Tết blossom tree
+        run: python3 scripts/profile_tet.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Generate ninja file, abilities, missions and rooftops
+        run: python3 scripts/profile_ninja.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Generate BYTE BEASTS theme
+        run: python3 scripts/profile_beasts.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Generate SLIME.EXE theme
+        run: python3 scripts/profile_slime.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Generate Grand Voyage theme
+        run: python3 scripts/profile_pirate.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Generate Naruto theme
+        run: python3 scripts/profile_naruto.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+          NARUTO_BIRTHDAY: ${{ vars.NARUTO_BIRTHDAY }}
+      - name: Pick seasonal banner
+        run: python3 scripts/profile_banner.py
+      - name: Sync README from the active theme
+        run: python3 scripts/use_theme.py
+      - name: Publish infographic
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/metrics.svg assets/stats.svg assets/projects.svg assets/xmas.svg assets/tet.svg assets/banner.svg assets/ninja assets/beasts assets/slime assets/pirate themes/pirate/README.md README.md themes/ACTIVE
+          git add assets/naruto themes/naruto/README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update public profile infographic"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
