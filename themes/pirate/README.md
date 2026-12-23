@@ -23,15 +23,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Thdz2196/RAG"><img src="assets/pirate/port-1.svg" alt="RAG trên GitHub" width="32%" /></a>
-  <a href="https://github.com/Thdz2196/CGV-FE-USER"><img src="assets/pirate/port-2.svg" alt="CGV-FE-USER trên GitHub" width="32%" /></a>
-  <a href="https://github.com/Thdz2196/CGV-FE-ADMIN"><img src="assets/pirate/port-3.svg" alt="CGV-FE-ADMIN trên GitHub" width="32%" /></a>
+  <a href="https://github.com/Thdz2196/stealanegg"><img src="assets/pirate/port-1.svg" alt="stealanegg trên GitHub" width="32%" /></a>
+  <a href="https://github.com/Thdz2196/APPLUYENDE"><img src="assets/pirate/port-2.svg" alt="APPLUYENDE trên GitHub" width="32%" /></a>
+  <a href="https://github.com/Thdz2196/donhayffnew"><img src="assets/pirate/port-3.svg" alt="donhayffnew trên GitHub" width="32%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Thdz2196/DACN_RAG"><img src="assets/pirate/port-4.svg" alt="DACN_RAG trên GitHub" width="32%" /></a>
-  <a href="https://github.com/Thdz2196/SWE_Lab"><img src="assets/pirate/port-5.svg" alt="SWE_Lab trên GitHub" width="32%" /></a>
-  <a href="https://github.com/Thdz2196/QuanLyKhuPho"><img src="assets/pirate/port-6.svg" alt="QuanLyKhuPho trên GitHub" width="32%" /></a>
+  <a href="https://github.com/Thdz2196/Shadowrocket"><img src="assets/pirate/port-4.svg" alt="Shadowrocket trên GitHub" width="32%" /></a>
+  <a href="https://github.com/Thdz2196/AppPremium"><img src="assets/pirate/port-5.svg" alt="AppPremium trên GitHub" width="32%" /></a>
+  <a href="https://github.com/Thdz2196/AppVipVer2"><img src="assets/pirate/port-6.svg" alt="AppVipVer2 trên GitHub" width="32%" /></a>
 </p>
 
 <p align="center">
