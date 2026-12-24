@@ -19,7 +19,7 @@ text{font-family:"Segoe UI",Ubuntu,Helvetica,Arial,sans-serif}
 <text x="55" y="130" font-size="16" fill="#cdd6f4">Lua</text>
 <text x="205" y="130" font-size="16" fill="#f9e2af">★ 0</text>
 <text x="275" y="130" font-size="16" fill="#94e2d5">⑂ 0</text>
-<text x="566" y="130" text-anchor="end" font-size="15" fill="#7f849c">updated 14d ago</text>
+<text x="566" y="130" text-anchor="end" font-size="15" fill="#7f849c">updated 15d ago</text>
 </g>
 <g class="card" style="animation-delay:0.15s">
 <rect x="610" y="5" width="585" height="150" rx="16" fill="#181825" stroke="url(#a1)" stroke-width="2"/>
